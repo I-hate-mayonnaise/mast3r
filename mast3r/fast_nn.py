@@ -125,7 +125,8 @@ def fast_reciprocal_NNs(pts1, pts2, subsample_or_initxy1=8, ret_xy=True, pixel_t
             x1 = x1.cpu().numpy()
         if isinstance(y1, torch.Tensor):
             y1 = y1.cpu().numpy()
-        max_iter = 1
+        #max_iter = 1
+        max_iter = 10
 
     xy1 = np.int32(np.unique(x1 + W1 * y1))  # make sure there's no doublons
     xy2 = np.full_like(xy1, -1)
